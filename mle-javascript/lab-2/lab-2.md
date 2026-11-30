@@ -2,11 +2,11 @@
 
 ## Introduction
 
-In this lab, you will configure an **AI service** used by the application. The AI service, backed by Oracle Cloud Infrastructure (OCI) invokes Gemini. They call includes a set of prompts as well as the photo to be assessed. Should Gemini _think_ the photo is AI-generated, it will tell you so. Likewise, if this is not the case, an appropriate message is returned.
+In this lab, you will configure an **AI service** used by the application. The AI service, backed by Oracle Cloud Infrastructure (OCI) invokes Gemini. The call includes a set of prompts as well as the photo to be assessed. Should Gemini _think_ the photo is AI-generated, it will tell you so. Likewise, if this is not the case, an appropriate message is returned.
 
 Before any assessment can be started, an AI service must be defined declaratively in APEX. This is what you are going to do in this lab. Later, in lab 4, you will see a call to `APEX_AI.generate()` where the magic happens.
 
-The application uses an AI service through its Static ID, `google-gemini`. You can of course define your own AI service if you prefer, just make sure it "understands" photos and assign it's own static ID and use it throughout the entire lab. Later modules call this service from JavaScript running in the database.
+The application uses an AI service through its Static ID, `google-gemini`. You can of course define your own AI service if you prefer, just make sure it "understands" photos and assign its own static ID and use it throughout the entire lab. Later modules call this service from JavaScript running in the database.
 
 This lab requires Oracle AI Database 26ai and Oracle APEX 26.1.
 
@@ -41,7 +41,7 @@ Regardless of which route you decide to take, make sure you understand the poten
 
     ![Generative AI Service](./images/workspace-utils-gen-ai.png)
 
-    In this screen you have a choice to create either an OCI GenAI service as detailed in the next section, or GPT-4o as an example of a potentially free model as explained in step 5.
+    In this screen you have a choice to create either an OCI GenAI service as detailed in the next section. If you prefer a self-hosted model, feel free to do so but keep the static identifier.
 
 1. Create an OCI GenAI Service
 
@@ -65,7 +65,7 @@ Regardless of which route you decide to take, make sure you understand the poten
 
     Click **Test Connection** to verify the configuration, then click **Create** or **Apply Changes**. See [Troubleshooting](#troubleshooting) below should you encounter errors.
 
-1. Create an OpenAI ChatGPT-4o Service [alternative to Gemini]
+1. Create an OpenAI-compatible Service [alternative to Gemini]
 
     The process is nearly identical to the one above. Click **Create** to begin the definition of the AI Service.
 
@@ -73,12 +73,12 @@ Regardless of which route you decide to take, make sure you understand the poten
 
     - **AI Provider**: OpenAI
     - **Name**: whichever name you prefer
-    - **API Key**: your OpenAI API key
-    - **AI Model**: `gpt-4o`
+    - **API Key**: your API key
+    - **AI Model**: your model name
 
     You can use the **Test Connection** button to ensure your configuration works.
 
-The AI service is now available to the application through APEX AI Services. The remainder of this Livelab assumes the use of Gemini. If you chose a different model, you need to adapt the later labs to your AI Service.
+The AI service is now available to the application through APEX AI Services. The remainder of this LiveLab assumes the use of Gemini. If you chose a different model, you need to adapt the later labs to your AI Service or keep your model associated with the static ID, `google-gemini`.
 
 ## Task 2: Verify the configuration
 
@@ -115,11 +115,10 @@ Refer to the [APEX documentation for more details](https://docs.oracle.com/en/da
 ## Learn More
 
 - [APEX App Builder User's Guide: Generative AI](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/using-generative-ai.html)
-- [APEX App Builder User's Guide: JSON Sources](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/managing-json-data.html)
 - [Oracle Cloud Infrastructure Generative AI](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)
 
 ## Acknowledgements
 
 - **Author** - Sonja Meyer, Consulting Member of Technical Staff
 - **Contributors** - Martin Bach, Senior Principal Product Manager
-- **Last Updated By/Date** - Martin Bach, August 2026
+- **Last Updated By/Date** - Martin Bach, Senior Principal Product Manager, Nov 2026

@@ -17,7 +17,7 @@
     },
     {
 
-      "title": "Lab 2: Configure AI Services and JSON Source",
+      "title": "Lab 2: Configure AI Services",
       "filename": "../../lab-2/lab-2.md"
     },
     {
@@ -29,8 +29,12 @@
       "filename": "../../lab-4/lab-4.md"
     },
     {
-      "title": "Lab 5: Advanced topics: debugging and CSS styling",
+      "title": "Lab 5: WebAssembly",
       "filename": "../../lab-5/lab-5.md"
+    },
+    {
+      "title": "Lab 6: Advanced topics: debugging and CSS styling",
+      "filename": "../../lab-6/lab-6.md"
     },
     {
       "title": "Need Help?",

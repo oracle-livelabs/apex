@@ -31,7 +31,7 @@ In this lab, you will:
 - Add logic to extract EXIF data to page 1
 - Complete the image detail page by passing it to Gemini for an assessment and displaying the location where the photo was taken
 
-## Task 1: Update Page 1 and embed EXIF Data and the AI Assessment
+## Task 1: Configure Page 1 and extract EXIF metadata
 
 The scaffold uses `MLE_DATA` as its source table. Keep this table name in all Page 1 components.
 
@@ -96,7 +96,7 @@ Open Page 1: _Photo Metadata_ in Page Designer and ensure the major properties a
 
 1. **EXIF Data Extraction**
 
-    You created a JavaScript module `MLE_EXIF_HELPER_MODULE` in the previous lab. It's sole exported function, `extractAndSaveEXIF` takes an image ID and extracts the EXIF data, validates it, and stores it in `MLE_DATA.EXIF_DATA`. Only a subset of all available EXIF fields is stored to keep the example reasonably simple.
+    The following MLE/JavaScript code is executed as part of the page processing. It reads the photo, and extracts the relevant EXIF data from it (if present) .Only a subset of all available EXIF fields is stored to keep the example reasonably simple.
 
     Switch to the **Processes** pane and add the following process _after_ insert post. Keep the defaults, except for the following:
 
@@ -414,4 +414,4 @@ Upload an image and confirm that:
 
 - **Author** - Martin Bach, Senior Principal Product Manager
 - **Contributors** - Sonja Meyer, Consulting Member of Technical Staff
-- **Last Updated By/Date** - Martin Bach, Senior Principal Product Manager, August 2026
+- **Last Updated By/Date** - Martin Bach, Senior Principal Product Manager, Nov 2026

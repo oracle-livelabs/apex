@@ -19,11 +19,11 @@ whenever sqlerror exit sql.sqlcode rollback
 begin
 wwv_flow_imp.import_begin (
  p_version_yyyy_mm_dd=>'2026.03.30'
-,p_release=>'26.1.0'
-,p_default_workspace_id=>6803527936146601
+,p_release=>'26.1.6'
+,p_default_workspace_id=>10735668446505017
 ,p_default_application_id=>100
 ,p_default_id_offset=>6806196924152203
-,p_default_owner=>'EXIF_WS_OWNER'
+,p_default_owner=>'WKSP_APEXMLELIVELAB'
 );
 end;
 /
@@ -33,13 +33,13 @@ prompt APPLICATION 100 - Full-Stack JavaScript with Oracle APEX and MLE complete
 -- Application Export:
 --   Application:     100
 --   Name:            Full-Stack JavaScript with Oracle APEX and MLE completed
---   Date and Time:   09:54 Monday September 7, 2026
---   Exported By:     MARTIN
+--   Date and Time:   14:59 Monday November 30, 2026
+--   Exported By:     APEX-MLE-LIVELAB
 --   Flashback:       0
 --   Export Type:     Application Export
 --     Pages:                      4
 --       Items:                   23
---       Processes:                7
+--       Processes:                9
 --       Regions:                 13
 --       Buttons:                  3
 --       Dynamic Actions:          5
@@ -62,9 +62,9 @@ prompt APPLICATION 100 - Full-Stack JavaScript with Oracle APEX and MLE complete
 --       Reports:
 --       E-Mail:
 --     Supporting Objects:  Included
---       Install scripts:          2
---   Version:         26.1.0
---   Instance ID:     2200121755896397
+--       Install scripts:          3
+--   Version:         26.1.6
+--   Instance ID:     9512284306067283
 --
 
 prompt --application/delete_application
@@ -76,7 +76,7 @@ prompt --application/create_application
 begin
 wwv_imp_workspace.create_flow(
  p_id=>wwv_flow.g_flow_id
-,p_owner=>nvl(wwv_flow_application_install.get_schema,'EXIF_WS_OWNER')
+,p_owner=>nvl(wwv_flow_application_install.get_schema,'WKSP_APEXMLELIVELAB')
 ,p_name=>nvl(wwv_flow_application_install.get_application_name,'Full-Stack JavaScript with Oracle APEX and MLE completed')
 ,p_alias=>nvl(wwv_flow_application_install.get_application_alias,'MLELIVELAB120111')
 ,p_page_view_logging=>'YES'
@@ -111,11 +111,11 @@ wwv_imp_workspace.create_flow(
 ,p_csv_encoding=>'Y'
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'MLE Live Lab'
-,p_last_updated_on=>wwv_flow_imp.dz('20260907095417Z')
-,p_last_updated_by=>'MARTIN'
+,p_last_updated_on=>wwv_flow_imp.dz('20261130145842Z')
+,p_last_updated_by=>'APEX-MLE-LIVELAB'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461204133809
-,p_version_scn=>'2794204'
+,p_version_scn=>'51305043717731'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -858,10 +858,10 @@ wwv_flow_imp_shared.create_plugin_file(
 ,p_mime_type=>'application/javascript'
 ,p_file_charset=>'utf-8'
 ,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
-,p_created_on=>wwv_flow_imp.dz('20260907083338Z')
-,p_updated_on=>wwv_flow_imp.dz('20260907083338Z')
-,p_created_by=>'MARTIN'
-,p_updated_by=>'MARTIN'
+,p_created_on=>wwv_flow_imp.dz('20261129155346Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129155346Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_updated_by=>'APEX-MLE-LIVELAB'
 );
 end;
 /
@@ -924,10 +924,10 @@ wwv_flow_imp_shared.create_plugin_file(
 ,p_mime_type=>'application/javascript'
 ,p_file_charset=>'utf-8'
 ,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
-,p_created_on=>wwv_flow_imp.dz('20260907083339Z')
-,p_updated_on=>wwv_flow_imp.dz('20260907083339Z')
-,p_created_by=>'MARTIN'
-,p_updated_by=>'MARTIN'
+,p_created_on=>wwv_flow_imp.dz('20261129155346Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129155346Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_updated_by=>'APEX-MLE-LIVELAB'
 );
 end;
 /
@@ -6172,7 +6172,7 @@ unistr('/* H\00E4lt den "Add Post"-Button auf kleinen Screens unten rechts errei
 ,p_overwrite_navigation_list=>'Y'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'13'
-,p_last_updated_on=>wwv_flow_imp.dz('20260826143006Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261130093135Z')
 ,p_last_updated_by=>'APEX-MLE-LIVELAB'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -6302,21 +6302,23 @@ wwv_flow_imp_page.create_page_plug(
 ,p_query_type=>'SQL'
 ,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select',
-'p.id,',
-'p.created_by AS user_name,',
-'p.post_comment AS comment_text,',
-'p.file_blob,',
-'p.file_mime,',
-'apex_util.get_since(p.created) post_date',
-'from MLE_DATA p',
-'order by p.created desc;',
-''))
+'    p.id,',
+'    p.created_by as user_name,',
+'    p.post_comment as comment_text,',
+'    nvl(p.thumbnail_blob, p.file_blob) as file_blob,',
+'    case',
+'        when p.thumbnail_blob is not null then p.thumbnail_mime',
+'        else p.file_mime',
+'    end as file_mime,',
+'    apex_util.get_since(p.created) as post_date',
+'from mle_data p',
+'order by p.created desc'))
 ,p_lazy_loading=>true
 ,p_plug_source_type=>'NATIVE_CARDS'
 ,p_plug_query_num_rows_type=>'SCROLL'
 ,p_show_total_row_count=>false
-,p_updated_on=>wwv_flow_imp.dz('20260729142247Z')
-,p_updated_by=>'SOMEYER'
+,p_updated_on=>wwv_flow_imp.dz('20261130092726Z')
+,p_updated_by=>'APEX-MLE-LIVELAB'
 );
 wwv_flow_imp_page.create_card(
  p_id=>wwv_flow_imp.id(63500740546293896)
@@ -6856,6 +6858,44 @@ wwv_flow_imp_page.create_page_process(
 ,p_internal_uid=>16427949220127701
 ,p_created_on=>wwv_flow_imp.dz('20260826100140Z')
 ,p_updated_on=>wwv_flow_imp.dz('20260826100140Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_updated_by=>'APEX-MLE-LIVELAB'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(10760545643603104)
+,p_process_sequence=>10
+,p_parent_process_id=>wwv_flow_imp.id(10760426549603103)
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Generate photo thumbnail'
+,p_static_id=>'generate-photo-thumbnail'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'const { createThumbnail } = await import("photo-thumbnail");',
+'await createThumbnail(apex.env.P1_ID);'))
+,p_process_clob_language=>'JAVASCRIPT'
+,p_process_error_message=>'Error generating thumbnail'
+,p_process_success_message=>'Thumbnail generated'
+,p_internal_uid=>10760545643603104
+,p_created_on=>wwv_flow_imp.dz('20261130075151Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130093135Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_updated_by=>'APEX-MLE-LIVELAB'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(10760426549603103)
+,p_process_sequence=>30
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_EXECUTION_CHAIN'
+,p_process_name=>'Generate thumbnail in background'
+,p_static_id=>'generate-thumbnail-in-background'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'run_in_background', 'Y',
+  'serialize', 'N',
+  'submit_immediately', 'N',
+  'temporary_file_handling', 'IGNORE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>10760426549603103
+,p_created_on=>wwv_flow_imp.dz('20261130075151Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130075151Z')
 ,p_created_by=>'APEX-MLE-LIVELAB'
 ,p_updated_by=>'APEX-MLE-LIVELAB'
 );
@@ -7860,8 +7900,8 @@ wwv_flow_imp_shared.create_install(
 ,p_deinstall_script_clob=>wwv_flow_imp.varchar2_to_clob(wwv_flow_imp.g_varchar2_table)
 ,p_required_free_kb=>100
 ,p_required_sys_privs=>'CREATE TABLE:CREATE TRIGGER:CREATE VIEW'
-,p_last_updated_on=>wwv_flow_imp.dz('20260907095417Z')
-,p_last_updated_by=>'MARTIN'
+,p_last_updated_on=>wwv_flow_imp.dz('20261130145842Z')
+,p_last_updated_by=>'APEX-MLE-LIVELAB'
 );
 end;
 /
@@ -8179,9 +8219,136 @@ wwv_flow_imp.g_varchar2_table(83) := '0), 100);'||wwv_flow.LF||
 '}'||wwv_flow.LF||
 '/'||wwv_flow.LF||
 ''||wwv_flow.LF||
-'  CREATE OR REPLACE MLE ENV "MLE_EXIF_ENV" IMPORTS (''realness-score-module'' MODUL';
-wwv_flow_imp.g_varchar2_table(84) := 'E "MLE_REALNESS_SCORE_MODULE", ''exifr-module'' MODULE "MLE_EXIFR_MODULE", ''gemini-ai-verify-module'' M';
-wwv_flow_imp.g_varchar2_table(85) := 'ODULE "MLE_GEMINI_AI_VERIFY_MODULE");';
+'CREATE OR REPLACE MLE MODULE "PHOTON" '||wwv_flow.LF||
+'   LANGUAGE JAVASCRIPT AS '||wwv_flow.LF||
+'   '||wwv_flow.LF||
+'// Get t';
+wwv_flow_imp.g_varchar2_table(84) := 'his JavaScript module from your preferred Content Delivery Network as described in the LiveLab'||wwv_flow.LF||
+'// F';
+wwv_flow_imp.g_varchar2_table(85) := 'or License reasons it cannot be bundled with the complete solution'||wwv_flow.LF||
+''||wwv_flow.LF||
+'/'||wwv_flow.LF||
+''||wwv_flow.LF||
+'CREATE OR REPLACE MLE MOD';
+wwv_flow_imp.g_varchar2_table(86) := 'ULE "PHOTON_WASM" '||wwv_flow.LF||
+'   LANGUAGE JAVASCRIPT AS '||wwv_flow.LF||
+'   '||wwv_flow.LF||
+'// Get this JavaScript module from your preferr';
+wwv_flow_imp.g_varchar2_table(87) := 'ed Content Delivery Network as described in the LiveLab'||wwv_flow.LF||
+'// For License reasons it cannot be bundled';
+wwv_flow_imp.g_varchar2_table(88) := ' with the complete solution'||wwv_flow.LF||
+''||wwv_flow.LF||
+'/'||wwv_flow.LF||
+''||wwv_flow.LF||
+'CREATE OR REPLACE MLE MODULE PHOTON_THUMBNAIL'||wwv_flow.LF||
+'LANGUAGE JAVASCRI';
+wwv_flow_imp.g_varchar2_table(89) := 'PT AS'||wwv_flow.LF||
+'import * as photon from "photon";'||wwv_flow.LF||
+'import source photonWasm from "photon-wasm";'||wwv_flow.LF||
+''||wwv_flow.LF||
+'export asy';
+wwv_flow_imp.g_varchar2_table(90) := 'nc function createThumbnail(postId) {'||wwv_flow.LF||
+'    const { rows } = session.execute('||wwv_flow.LF||
+'        `select file_b';
+wwv_flow_imp.g_varchar2_table(91) := 'lob'||wwv_flow.LF||
+'           from mle_data'||wwv_flow.LF||
+'          where id = :id'||wwv_flow.LF||
+'            and lower(trim(file_mime)) in (';
+wwv_flow_imp.g_varchar2_table(92) := '''image/jpeg'', ''image/png'')`,'||wwv_flow.LF||
+'        { id: postId },'||wwv_flow.LF||
+'        { fetchInfo: { FILE_BLOB: { type: ora';
+wwv_flow_imp.g_varchar2_table(93) := 'cledb.UINT8ARRAY } } }'||wwv_flow.LF||
+'    );'||wwv_flow.LF||
+''||wwv_flow.LF||
+'    const bytes = rows[0]?.FILE_BLOB;'||wwv_flow.LF||
+'    if (!bytes?.length) {'||wwv_flow.LF||
+'';
+wwv_flow_imp.g_varchar2_table(94) := '        return false;'||wwv_flow.LF||
+'    }'||wwv_flow.LF||
+''||wwv_flow.LF||
+'    // Let initialization errors reach APEX so setup problems are vi';
+wwv_flow_imp.g_varchar2_table(95) := 'sible.'||wwv_flow.LF||
+'    await photon.default({ module_or_path: photonWasm });'||wwv_flow.LF||
+''||wwv_flow.LF||
+'    let original;'||wwv_flow.LF||
+'    try {'||wwv_flow.LF||
+' ';
+wwv_flow_imp.g_varchar2_table(96) := '       original = photon.PhotonImage.new_from_byteslice(bytes);'||wwv_flow.LF||
+'    } catch {'||wwv_flow.LF||
+'        // The timel';
+wwv_flow_imp.g_varchar2_table(97) := 'ine falls back to the original when decoding fails.'||wwv_flow.LF||
+'        return false;'||wwv_flow.LF||
+'    }'||wwv_flow.LF||
+''||wwv_flow.LF||
+'    let resized';
+wwv_flow_imp.g_varchar2_table(98) := ';'||wwv_flow.LF||
+'    let thumbnail;'||wwv_flow.LF||
+'    try {'||wwv_flow.LF||
+'        // Scale both dimensions to 10%, with a minimum of one pix';
+wwv_flow_imp.g_varchar2_table(99) := 'el.'||wwv_flow.LF||
+'        const width = Math.max(1, Math.floor(original.get_width() / 10));'||wwv_flow.LF||
+'        const height';
+wwv_flow_imp.g_varchar2_table(100) := ' = Math.max(1, Math.floor(original.get_height() / 10));'||wwv_flow.LF||
+''||wwv_flow.LF||
+'        resized = photon.resize('||wwv_flow.LF||
+'       ';
+wwv_flow_imp.g_varchar2_table(101) := '     original,'||wwv_flow.LF||
+'            width,'||wwv_flow.LF||
+'            height,'||wwv_flow.LF||
+'            photon.SamplingFilter.Lanczos3';
+wwv_flow_imp.g_varchar2_table(102) := ''||wwv_flow.LF||
+'        );'||wwv_flow.LF||
+''||wwv_flow.LF||
+'        // Photon encodes get_bytes() output as PNG.'||wwv_flow.LF||
+'        thumbnail = OracleBlob.';
+wwv_flow_imp.g_varchar2_table(103) := 'createTemporary(false);'||wwv_flow.LF||
+'        thumbnail.write(1, resized.get_bytes());'||wwv_flow.LF||
+''||wwv_flow.LF||
+'        const result = ';
+wwv_flow_imp.g_varchar2_table(104) := 'session.execute('||wwv_flow.LF||
+'            `update mle_data'||wwv_flow.LF||
+'                set thumbnail_blob = :thumbnail,'||wwv_flow.LF||
+'  ';
+wwv_flow_imp.g_varchar2_table(105) := '                  thumbnail_mime = ''image/png'''||wwv_flow.LF||
+'              where id = :id`,'||wwv_flow.LF||
+'            {'||wwv_flow.LF||
+'     ';
+wwv_flow_imp.g_varchar2_table(106) := '           thumbnail: { val: thumbnail, type: oracledb.ORACLE_BLOB },'||wwv_flow.LF||
+'                id: postId'||wwv_flow.LF||
+' ';
+wwv_flow_imp.g_varchar2_table(107) := '           }'||wwv_flow.LF||
+'        );'||wwv_flow.LF||
+''||wwv_flow.LF||
+'        return result.rowsAffected === 1;'||wwv_flow.LF||
+'    } finally {'||wwv_flow.LF||
+'        try ';
+wwv_flow_imp.g_varchar2_table(108) := '{'||wwv_flow.LF||
+'            thumbnail?.freeTemporary();'||wwv_flow.LF||
+'        } finally {'||wwv_flow.LF||
+'            try {'||wwv_flow.LF||
+'                ';
+wwv_flow_imp.g_varchar2_table(109) := 'resized?.free();'||wwv_flow.LF||
+'            } finally {'||wwv_flow.LF||
+'                original.free();'||wwv_flow.LF||
+'            }'||wwv_flow.LF||
+'        ';
+wwv_flow_imp.g_varchar2_table(110) := '}'||wwv_flow.LF||
+'    }'||wwv_flow.LF||
+'}'||wwv_flow.LF||
+'/'||wwv_flow.LF||
+''||wwv_flow.LF||
+'CREATE OR REPLACE MLE ENV "MLE_EXIF_ENV" IMPORTS ('||wwv_flow.LF||
+'    ''realness-score-module''   ';
+wwv_flow_imp.g_varchar2_table(111) := '    MODULE "MLE_REALNESS_SCORE_MODULE",'||wwv_flow.LF||
+'    ''exifr-module''                MODULE "MLE_EXIFR_MODULE"';
+wwv_flow_imp.g_varchar2_table(112) := ','||wwv_flow.LF||
+'    ''gemini-ai-verify-module''     MODULE "MLE_GEMINI_AI_VERIFY_MODULE",'||wwv_flow.LF||
+'    ''photon''            ';
+wwv_flow_imp.g_varchar2_table(113) := '          MODULE "PHOTON",'||wwv_flow.LF||
+'    ''photon-wasm''                 MODULE "PHOTON_WASM",'||wwv_flow.LF||
+'    ''photo-thum';
+wwv_flow_imp.g_varchar2_table(114) := 'bnail''             MODULE "PHOTON_THUMBNAIL"'||wwv_flow.LF||
+');';
 wwv_flow_imp_shared.create_install_script(
  p_id=>wwv_flow_imp.id(6817551313614466)
 ,p_install_id=>wwv_flow_imp.id(63499880222293893)
@@ -8190,9 +8357,9 @@ wwv_flow_imp_shared.create_install_script(
 ,p_script_type=>'INSTALL'
 ,p_script_clob=>wwv_flow_imp.varchar2_to_clob(wwv_flow_imp.g_varchar2_table)
 ,p_created_on=>wwv_flow_imp.dz('20260907095041Z')
-,p_updated_on=>wwv_flow_imp.dz('20260907095417Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130145842Z')
 ,p_created_by=>'MARTIN'
-,p_updated_by=>'MARTIN'
+,p_updated_by=>'APEX-MLE-LIVELAB'
 );
 wwv_flow_imp_shared.create_install_object(
  p_id=>wwv_flow_imp.id(6817647861614466)
@@ -8243,76 +8410,80 @@ end;
 prompt --application/deployment/install/install_table_mle_data
 begin
 wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
-wwv_flow_imp.g_varchar2_table(1) := '  CREATE TABLE if not exists "MLE_DATA" '||wwv_flow.LF||
-'   (	"ID" NUMBER GENERATED BY DEFAULT ON NULL AS IDENTITY,';
-wwv_flow_imp.g_varchar2_table(2) := ' '||wwv_flow.LF||
+wwv_flow_imp.g_varchar2_table(1) := '  CREATE TABLE "MLE_DATA" '||wwv_flow.LF||
+'   (	"ID" NUMBER GENERATED BY DEFAULT ON NULL AS IDENTITY NOT NULL ENABL';
+wwv_flow_imp.g_varchar2_table(2) := 'E, '||wwv_flow.LF||
 '	"POST_COMMENT" VARCHAR2(4000 CHAR), '||wwv_flow.LF||
 '	"FILE_BLOB" BLOB, '||wwv_flow.LF||
 '	"FILE_MIME" VARCHAR2(255 CHAR), '||wwv_flow.LF||
-'	"';
-wwv_flow_imp.g_varchar2_table(3) := 'FILE_NAME" VARCHAR2(255 CHAR), '||wwv_flow.LF||
+'';
+wwv_flow_imp.g_varchar2_table(3) := '	"FILE_NAME" VARCHAR2(255 CHAR), '||wwv_flow.LF||
 '	"LAT" NUMBER, '||wwv_flow.LF||
 '	"LON" NUMBER, '||wwv_flow.LF||
-'	"CREATED" DATE NOT NULL, '||wwv_flow.LF||
-'	"CRE';
-wwv_flow_imp.g_varchar2_table(4) := 'ATED_BY" VARCHAR2(255 CHAR) NOT NULL, '||wwv_flow.LF||
+'	"CREATED" DATE NOT NULL ENABLE';
+wwv_flow_imp.g_varchar2_table(4) := ', '||wwv_flow.LF||
+'	"CREATED_BY" VARCHAR2(255 CHAR) NOT NULL ENABLE, '||wwv_flow.LF||
 '	"UPDATED" DATE, '||wwv_flow.LF||
-'	"UPDATED_BY" VARCHAR2(255 CHAR),'||wwv_flow.LF||
-'    "E';
-wwv_flow_imp.g_varchar2_table(5) := 'XIF_DATA" JSON,'||wwv_flow.LF||
-'    CONSTRAINT "MLE_DATA_ID_PK" PRIMARY KEY ("ID")'||wwv_flow.LF||
+'	"UPDATED_BY" VARCHAR2(25';
+wwv_flow_imp.g_varchar2_table(5) := '5 CHAR), '||wwv_flow.LF||
+'	"EXIF_DATA" JSON, '||wwv_flow.LF||
+'	"THUMBNAIL_BLOB" BLOB, '||wwv_flow.LF||
+'	"THUMBNAIL_MIME" VARCHAR2(128), '||wwv_flow.LF||
+'	 CONST';
+wwv_flow_imp.g_varchar2_table(6) := 'RAINT "MLE_DATA_ID_PK" PRIMARY KEY ("ID")'||wwv_flow.LF||
+'  USING INDEX  ENABLE'||wwv_flow.LF||
 '   ) ;'||wwv_flow.LF||
 ''||wwv_flow.LF||
-'  CREATE OR REPLACE E';
-wwv_flow_imp.g_varchar2_table(6) := 'DITIONABLE TRIGGER "MLE_DATA_BIU" '||wwv_flow.LF||
+'  CREATE OR REPLACE EDIT';
+wwv_flow_imp.g_varchar2_table(7) := 'IONABLE TRIGGER "MLE_DATA_BIU" '||wwv_flow.LF||
 'before insert or update on MLE_DATA'||wwv_flow.LF||
 'for each row'||wwv_flow.LF||
 'begin'||wwv_flow.LF||
-'    if';
-wwv_flow_imp.g_varchar2_table(7) := ' inserting then'||wwv_flow.LF||
+'    if in';
+wwv_flow_imp.g_varchar2_table(8) := 'serting then'||wwv_flow.LF||
 '        :new.created := coalesce(:new.created, sysdate);'||wwv_flow.LF||
-'        :new.created_by :';
-wwv_flow_imp.g_varchar2_table(8) := '= coalesce('||wwv_flow.LF||
+'        :new.created_by := c';
+wwv_flow_imp.g_varchar2_table(9) := 'oalesce('||wwv_flow.LF||
 '            :new.created_by,'||wwv_flow.LF||
 '            sys_context(''APEX$SESSION'', ''APP_USER''),'||wwv_flow.LF||
-'   ';
-wwv_flow_imp.g_varchar2_table(9) := '         user'||wwv_flow.LF||
+'      ';
+wwv_flow_imp.g_varchar2_table(10) := '      user'||wwv_flow.LF||
 '        );'||wwv_flow.LF||
 '    end if;'||wwv_flow.LF||
 ''||wwv_flow.LF||
 '    :new.updated := sysdate;'||wwv_flow.LF||
-'    :new.updated_by := coale';
-wwv_flow_imp.g_varchar2_table(10) := 'sce('||wwv_flow.LF||
+'    :new.updated_by := coalesce';
+wwv_flow_imp.g_varchar2_table(11) := '('||wwv_flow.LF||
 '        sys_context(''APEX$SESSION'', ''APP_USER''),'||wwv_flow.LF||
 '        user'||wwv_flow.LF||
 '    );'||wwv_flow.LF||
 'end;'||wwv_flow.LF||
 '/'||wwv_flow.LF||
-'ALTER TRIGGER';
-wwv_flow_imp.g_varchar2_table(11) := ' "MLE_DATA_BIU" ENABLE;'||wwv_flow.LF||
+'ALTER TRIGGER "M';
+wwv_flow_imp.g_varchar2_table(12) := 'LE_DATA_BIU" ENABLE;'||wwv_flow.LF||
 ''||wwv_flow.LF||
 'create or replace TRIGGER "MLE_DATA_BIU" '||wwv_flow.LF||
-'before insert or update on MLE';
-wwv_flow_imp.g_varchar2_table(12) := '_DATA'||wwv_flow.LF||
+'before insert or update on MLE_DA';
+wwv_flow_imp.g_varchar2_table(13) := 'TA'||wwv_flow.LF||
 'for each row'||wwv_flow.LF||
 'begin'||wwv_flow.LF||
 '    if inserting then'||wwv_flow.LF||
-'        :new.created := coalesce(:new.created, sy';
-wwv_flow_imp.g_varchar2_table(13) := 'sdate);'||wwv_flow.LF||
+'        :new.created := coalesce(:new.created, sysda';
+wwv_flow_imp.g_varchar2_table(14) := 'te);'||wwv_flow.LF||
 '        :new.created_by := coalesce('||wwv_flow.LF||
 '            :new.created_by,'||wwv_flow.LF||
-'            sys_context';
-wwv_flow_imp.g_varchar2_table(14) := '(''APEX$SESSION'', ''APP_USER''),'||wwv_flow.LF||
+'            sys_context(''A';
+wwv_flow_imp.g_varchar2_table(15) := 'PEX$SESSION'', ''APP_USER''),'||wwv_flow.LF||
 '            user'||wwv_flow.LF||
 '        );'||wwv_flow.LF||
 '    end if;'||wwv_flow.LF||
 ''||wwv_flow.LF||
-'    :new.updated := sysd';
-wwv_flow_imp.g_varchar2_table(15) := 'ate;'||wwv_flow.LF||
+'    :new.updated := sysdate';
+wwv_flow_imp.g_varchar2_table(16) := ';'||wwv_flow.LF||
 '    :new.updated_by := coalesce('||wwv_flow.LF||
 '        sys_context(''APEX$SESSION'', ''APP_USER''),'||wwv_flow.LF||
-'        us';
-wwv_flow_imp.g_varchar2_table(16) := 'er'||wwv_flow.LF||
+'        user';
+wwv_flow_imp.g_varchar2_table(17) := ''||wwv_flow.LF||
 '    );'||wwv_flow.LF||
 'end;'||wwv_flow.LF||
 '/ ';
@@ -8324,9 +8495,9 @@ wwv_flow_imp_shared.create_install_script(
 ,p_script_type=>'INSTALL'
 ,p_script_clob=>wwv_flow_imp.varchar2_to_clob(wwv_flow_imp.g_varchar2_table)
 ,p_created_on=>wwv_flow_imp.dz('20260730095744Z')
-,p_updated_on=>wwv_flow_imp.dz('20260907094739Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130111817Z')
 ,p_created_by=>'SOMEYER'
-,p_updated_by=>'MARTIN'
+,p_updated_by=>'APEX-MLE-LIVELAB'
 );
 wwv_flow_imp_shared.create_install_object(
  p_id=>wwv_flow_imp.id(61284056436407912)
@@ -8349,6 +8520,43 @@ wwv_flow_imp_shared.create_install_object(
 ,p_last_updated_on=>wwv_flow_imp.dz('20260730095744Z')
 ,p_created_by=>'SOMEYER'
 ,p_last_updated_by=>'SOMEYER'
+);
+end;
+/
+prompt --application/deployment/install/install_staging_table
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '  CREATE TABLE "WASM_MODULES" '||wwv_flow.LF||
+'   (	"MODULE_NAME" VARCHAR2(255) NOT NULL ENABLE, '||wwv_flow.LF||
+'	"MODULE_VERSION';
+wwv_flow_imp.g_varchar2_table(2) := '" VARCHAR2(255), '||wwv_flow.LF||
+'	"MODULE_BLOB" BLOB, '||wwv_flow.LF||
+'	 CONSTRAINT "PK_WASM_MODULES" PRIMARY KEY ("MODULE_NAME",';
+wwv_flow_imp.g_varchar2_table(3) := ' "MODULE_VERSION")'||wwv_flow.LF||
+'  USING INDEX  ENABLE'||wwv_flow.LF||
+'   ) ; ';
+wwv_flow_imp_shared.create_install_script(
+ p_id=>wwv_flow_imp.id(10779550503584677)
+,p_install_id=>wwv_flow_imp.id(63499880222293893)
+,p_name=>'staging table'
+,p_sequence=>30
+,p_script_type=>'INSTALL'
+,p_script_clob=>wwv_flow_imp.varchar2_to_clob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20261130141910Z')
+,p_updated_on=>wwv_flow_imp.dz('20261130141910Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_updated_by=>'APEX-MLE-LIVELAB'
+);
+wwv_flow_imp_shared.create_install_object(
+ p_id=>wwv_flow_imp.id(10779696260584680)
+,p_script_id=>wwv_flow_imp.id(10779550503584677)
+,p_object_owner=>'#OWNER#'
+,p_object_type=>'TABLE'
+,p_object_name=>'WASM_MODULES'
+,p_created_on=>wwv_flow_imp.dz('20261130141910Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261130141910Z')
+,p_created_by=>'APEX-MLE-LIVELAB'
+,p_last_updated_by=>'APEX-MLE-LIVELAB'
 );
 end;
 /

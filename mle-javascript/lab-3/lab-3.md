@@ -10,7 +10,7 @@ You will create three modules for the image analysis application:
 - `MLE_GEMINI_AI_VERIFY_MODULE` reads an image from `MLE_DATA` and calls the configured APEX AI service.
 - `MLE_REALNESS_SCORE_MODULE` converts the structured AI response into text for the APEX user interface.
 
-The modules are kept separate so that each one has a clear responsibility. The MLE environment then gives them the import names that the APEX application uses. The first module, `MLE_EXIF_MODULE` refers to a third-party module. It's fine to use it in this lab, however, in your commercial software product its license might exclude it from the project. Always be wary of a license, and those of its dependent components. They might not be compatible with your project's license.
+The modules are kept separate so that each one has a clear responsibility. The MLE environment then gives them the import names that the APEX application uses. The first module, `MLE_EXIFR_MODULE` contains the third-party exifr library. Before reusing any external library in your own application, check its license and the licenses of its dependencies. They might not be compatible with your project's license.
 
 As with all software, external libraries might come with (undetected) security vulnerabilities. It is imperative to keep and maintain a Software Bill of Materials (SBOM), and react swiftly to discovered software vulnerabilities.
 
@@ -223,7 +223,7 @@ Here is a screenshot showing you the dialog:
 
 ![Creating a MLE/JavaScript module from source](./images/create-mle-module-from-source.png)
 
-## Task 5: Create the realness score module
+## Task 6: Create the realness score module
 
 Create a third JavaScript module. It continues where the previous one left off, by picking up the assessment in JSON format and parsing it. The end result will be used in the next lab to display certain values on the page, including the assessment.
 
@@ -353,7 +353,7 @@ The Object Browser should list the following 3 JavaScript modules:
 
 ## Task 7: Create the MLE environment
 
-Later in this lab you will make references to the three MLE modules you just created in Page Designer. In order to do so, you need to import the module by an import name of your choice. For Oracle AI Database to map the import name to a schema object, MLE environments are used.
+Later, in lab 4, you will make references to the three MLE modules you just created in Page Designer. In order to do so, you need to import the module by an import name of your choice. For Oracle AI Database to map the import name to a schema object, MLE environments are used.
 
 1. In **Object Browser**, right-click **MLE Environments**.
 1. Click **Create MLE Environment** in the context menu.
@@ -420,4 +420,4 @@ The environment is now ready for the APEX application. In the next lab, you will
 
 - **Author** - Sonja Meyer, Consulting Member of Technical Staff
 - **Contributors** - Martin Bach, Senior Principal Product Manager
-- **Last Updated By/Date** - Martin Bach, Senior Principal Product Manager, August 2026
+- **Last Updated By/Date** - Martin Bach, Senior Principal Product Manager, Nov 2026
