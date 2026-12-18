@@ -16,3 +16,27 @@ data-management-library/autonomous-database/autonomous-data-warehouse_PRIOR TO S
 *.iml
 data-management-library/autonomous-database/shared/adb-auto-scaling/images/send to Nilay.png
 
+
+# macOS metadata
+.AppleDouble
+.LSOverride
+._*
+
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Editor files and temporary files
+*.swp
+*.swo
+*~
+
+# Logs and generated development artifacts
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
